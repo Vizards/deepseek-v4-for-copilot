@@ -49,9 +49,6 @@ export function streamChatCompletion({
 		initialResponseNoticeReported: false,
 		replayMarkerReported: false,
 	};
-	// Characters in the body the client sends. Calibration pairs it with the prompt
-	// token count the server reports for that same body.
-	let encodedRequestChars = 0;
 	const cancelListener = observeCancellationToken(token, prepared.cacheDiagnostics);
 
 	return prepared.client
@@ -88,19 +85,11 @@ export function streamChatCompletion({
 					);
 				},
 
-				onRequestEncoded: (bodyChars: number) => {
-					encodedRequestChars = bodyChars;
-				},
-
 				onUsage: (usage) => {
 					state.reasoningRunId = undefined;
-					// Turns carrying native images keep the ratio frozen. Their body is dominated by
-					// base64, which the provider tokenizes far denser than text, and
-					// finalizeVisionResolutionStats sets hasNativeImages from the image_url parts of
-					// the converted payload, so this gate covers every body that holds one.
 					const charsPerToken = prepared.hasNativeImages
 						? getCharsPerToken()
-						: updateCharsPerToken(encodedRequestChars, usage, getCharsPerToken());
+						: updateCharsPerToken(prepared.totalRequestChars, usage, getCharsPerToken());
 					if (!prepared.hasNativeImages) {
 						setCharsPerToken(charsPerToken);
 					}

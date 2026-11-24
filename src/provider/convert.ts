@@ -210,6 +210,42 @@ export function convertTools(
 	}));
 }
 
+/**
+ * Count total characters across all messages to calibrate chars-per-token ratio.
+ */
+export function countMessageChars(messages: DeepSeekMessage[]): number {
+	let total = 0;
+	for (const msg of messages) {
+		total += getMessageContentChars(msg.content);
+		total += msg.reasoning_content?.length ?? 0;
+		if (msg.tool_calls) {
+			for (const tc of msg.tool_calls) {
+				total += tc.function?.name?.length ?? 0;
+				total += tc.function?.arguments?.length ?? 0;
+			}
+		}
+	}
+	return total;
+}
+
+function getMessageContentChars(content: DeepSeekMessage['content']): number {
+	if (typeof content === 'string') {
+		return content.length;
+	}
+
+	let total = 0;
+	for (const part of content) {
+		if (part.type === 'text') {
+			total += part.text.length;
+		} else if (part.type === 'image_url') {
+			// Do not count base64 URL chars. Native-image requests are excluded from
+			// adaptive charsPerToken updates, and image cost is handled separately.
+			total += 0;
+		}
+	}
+	return total;
+}
+
 const reportedUnconsumedPartKinds = new Set<string>();
 
 /**

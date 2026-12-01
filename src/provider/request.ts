@@ -1,7 +1,7 @@
 import vscode from 'vscode';
 import { AuthManager } from '../auth';
 import { createApiKeyNotConfiguredError, DeepSeekClient } from '../client';
-import { getApiModelId, getBaseUrl, getMaxTokens, getRequestHeaders } from '../config';
+import { getApiModelId, getBaseUrl, getMaxTokens, getRequestHeaders, getUserId } from '../config';
 import { MODELS } from '../consts';
 import { isOfficialDeepSeekBaseUrl } from '../endpoint';
 import type { DeepSeekRequest } from '../types';
@@ -95,8 +95,10 @@ export async function prepareChatRequest({
 		visionResolution.stats.input.forwardedImageParts +
 			visionResolution.stats.tool.forwardedImageParts >
 			0;
+	const userId = getUserId();
 	const baseRequest: DeepSeekRequest = {
 		model: getApiModelId(modelInfo.id),
+		...(userId ? { user_id: userId } : {}),
 		messages: deepseekMessages,
 		stream: true,
 		tools,

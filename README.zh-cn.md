@@ -130,6 +130,16 @@ API Key 存储在 VS Code 的 `SecretStorage` 中（macOS 钥匙串 / Windows �
 }
 ```
 
+## 排障
+
+### 代理或网络错误
+
+DeepSeek 请求使用扩展宿主的 `fetch()`，因此会遵循 VS Code 的代理配置，包括 `http.proxy` 为空时的操作系统系统代理。代理不可达时，请求会立即以 `ECONNREFUSED` 或 `ECONNRESET` 失败，错误信息中会给出被拒绝的目标，例如 `127.0.0.1:9674`。
+
+- 把 API 主机加入 `http.noProxy`，即可只让 DeepSeek 请求绕过代理。Windows 的 `ProxyOverride`（WinINET）名单在这里不生效。
+- 目标为回环地址通常说明代理客户端退出时没有清理系统代理：请重新启动代理，或关闭系统代理。
+- 完整检查清单与日志收集步骤见 [代理与网络排障](https://github.com/Vizards/deepseek-v4-for-copilot/blob/main/docs/troubleshooting/proxy.zh.md)。
+
 ## 方案对比
 
 | | 本扩展 | 本地代理（如 LiteLLM） | 独立 DeepSeek 扩展 |

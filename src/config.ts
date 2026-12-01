@@ -1,13 +1,7 @@
 import vscode from 'vscode';
 import { CONFIG_SECTION } from './consts';
-import { logger } from './logger';
 
 export type DebugMode = 'minimal' | 'metadata' | 'verbose';
-
-/** DeepSeek rejects `user_id` values longer than 512 UTF-8 bytes. */
-const MAX_USER_ID_BYTES = 512;
-
-let lastWarnedUserId: string | undefined;
 
 /**
  * Get DeepSeek API base URL from settings.
@@ -26,26 +20,14 @@ export function getRequestHeaders(): Record<string, string> {
 /**
  * Optional end-user ID sent as `user_id` in chat completion requests.
  *
- * Returns `undefined` when unset, blank, or longer than DeepSeek's 512-byte
- * limit, so an invalid value never breaks chat requests.
+ * Returns `undefined` when unset or blank.
  */
 export function getUserId(): string | undefined {
 	const config = vscode.workspace.getConfiguration(CONFIG_SECTION);
-	const value = config.get<string>('userId', '').trim();
+	const value = config.get<string>('userId')?.trim();
 	if (!value) {
 		return undefined;
 	}
-
-	if (Buffer.byteLength(value, 'utf8') > MAX_USER_ID_BYTES) {
-		if (lastWarnedUserId !== value) {
-			lastWarnedUserId = value;
-			logger.warn(
-				`deepseek-copilot.userId exceeds ${MAX_USER_ID_BYTES} UTF-8 bytes and will be ignored.`,
-			);
-		}
-		return undefined;
-	}
-
 	return value;
 }
 

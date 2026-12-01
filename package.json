@@ -138,7 +138,6 @@
         },
         "deepseek-copilot.userId": {
           "type": "string",
-          "default": "",
           "markdownDescription": "%deepseek-copilot.config.userId.description%"
         },
         "deepseek-copilot.requestHeaders": {

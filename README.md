@@ -130,6 +130,16 @@ Example `settings.json` override for compatible API proxies:
 }
 ```
 
+## Troubleshooting
+
+### Proxy or network errors
+
+DeepSeek requests use the Extension Host `fetch()`, so VS Code's proxy configuration applies — including the operating system proxy when `http.proxy` is empty. When the proxy is unreachable, requests fail immediately with `ECONNREFUSED` or `ECONNRESET`, and the error names the refused target, for example `127.0.0.1:9674`.
+
+- Add the API host to `http.noProxy` to bypass the proxy for DeepSeek only. The Windows `ProxyOverride` (WinINET) list does not apply here.
+- A loopback target usually means the proxy client stopped without clearing the system proxy. Start the proxy again, or turn off the system proxy.
+- See [Proxy and Network Troubleshooting](https://github.com/Vizards/deepseek-v4-for-copilot/blob/main/docs/troubleshooting/proxy.en.md) for the full checklist and log collection steps.
+
 ## Compared to alternatives
 
 | | This extension | Local proxy (e.g. LiteLLM) | Standalone DeepSeek extensions |

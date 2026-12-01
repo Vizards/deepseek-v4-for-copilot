@@ -18,6 +18,20 @@ export function getRequestHeaders(): Record<string, string> {
 }
 
 /**
+ * Optional end-user ID sent as `user_id` in chat completion requests.
+ *
+ * Returns `undefined` when unset or blank.
+ */
+export function getUserId(): string | undefined {
+	const config = vscode.workspace.getConfiguration(CONFIG_SECTION);
+	const value = config.get<string>('userId')?.trim();
+	if (!value) {
+		return undefined;
+	}
+	return value;
+}
+
+/**
  * Resolve the API model ID to send to the endpoint.
  *
  * Users can override model IDs via the `modelIdOverrides` setting object

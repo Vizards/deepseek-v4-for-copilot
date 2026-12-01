@@ -57,6 +57,7 @@ export interface DeepSeekUsage {
 
 export interface DeepSeekRequest {
 	model: string;
+	user_id?: string;
 	messages: DeepSeekMessage[];
 	stream: boolean;
 	temperature?: number;

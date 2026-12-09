@@ -136,6 +136,18 @@
           "minimum": 0,
           "description": "%deepseek-copilot.config.maxTokens.description%"
         },
+        "deepseek-copilot.requestTimeoutMs": {
+          "type": "number",
+          "default": 600000,
+          "minimum": 0,
+          "markdownDescription": "%deepseek-copilot.config.requestTimeoutMs.description%"
+        },
+        "deepseek-copilot.maxConcurrentRequests": {
+          "type": "number",
+          "default": 4,
+          "minimum": 0,
+          "markdownDescription": "%deepseek-copilot.config.maxConcurrentRequests.description%"
+        },
         "deepseek-copilot.requestHeaders": {
           "type": "object",
           "default": {},

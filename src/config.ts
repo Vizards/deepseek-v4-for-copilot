@@ -42,6 +42,31 @@ export function getMaxTokens(): number | undefined {
 }
 
 /**
+ * How long a chat request may stay silent before it is aborted, in milliseconds.
+ *
+ * The clock only advances while no response byte has arrived, so a large prompt
+ * that must be prefilled from scratch is allowed to finish. `0` disables the
+ * ceiling; the request then only stops when the caller cancels it.
+ */
+export function getRequestTimeoutMs(): number {
+	const config = vscode.workspace.getConfiguration(CONFIG_SECTION);
+	const value = config.get<number>('requestTimeoutMs', 600_000);
+	return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
+/**
+ * Maximum number of chat requests allowed to run at the same time.
+ *
+ * Parallel agents and subagents each issue their own request; raising this runs
+ * more of them together and `0` removes the cap.
+ */
+export function getMaxConcurrentRequests(): number {
+	const config = vscode.workspace.getConfiguration(CONFIG_SECTION);
+	const value = config.get<number>('maxConcurrentRequests', 4);
+	return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
+/**
  * Diagnostic mode. `verbose` also enables metadata logs.
  *
  * The legacy boolean `debug` setting is still read as a fallback so old

@@ -1,7 +1,7 @@
 import vscode from 'vscode';
 import { AuthManager } from '../auth';
 import { createApiKeyNotConfiguredError, DeepSeekClient } from '../client';
-import { getApiModelId, getBaseUrl, getMaxTokens, getRequestHeaders } from '../config';
+import { getApiModelId, getBaseUrl, getMaxConcurrentRequests, getMaxTokens, getRequestHeaders, getRequestTimeoutMs } from '../config';
 import { MODELS } from '../consts';
 import { isOfficialDeepSeekBaseUrl } from '../endpoint';
 import type { DeepSeekRequest } from '../types';
@@ -70,7 +70,10 @@ export async function prepareChatRequest({
 
 	const baseUrl = getBaseUrl();
 	const requestHeaders = resolveRequestHeaders(getRequestHeaders(), options, storageUri);
-	const client = new DeepSeekClient(baseUrl, apiKey, requestHeaders);
+	const client = new DeepSeekClient(baseUrl, apiKey, requestHeaders, {
+		timeoutMs: getRequestTimeoutMs(),
+		maxConcurrentRequests: getMaxConcurrentRequests(),
+	});
 	const modelDef = MODELS.find((m) => m.id === modelInfo.id);
 	const thinkingCapability = modelDef?.capabilities.thinking;
 	const isThinkingModel = Boolean(thinkingCapability);

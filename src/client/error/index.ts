@@ -59,8 +59,18 @@ export class DeepSeekRequestError extends Error {
 	}
 }
 
+/**
+ * The parts of an HTTP response an error message is built from. Declared
+ * structurally so any transport can feed it, not just `fetch`.
+ */
+export interface HttpErrorSource {
+	readonly status: number;
+	readonly statusText: string;
+	text(): Promise<string>;
+}
+
 export async function createHttpError(
-	response: Response,
+	response: HttpErrorSource,
 	context: RequestErrorContext,
 ): Promise<DeepSeekRequestError> {
 	const { baseUrl } = context;

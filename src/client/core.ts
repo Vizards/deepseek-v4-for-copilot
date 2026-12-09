@@ -9,16 +9,21 @@ import type {
 	StreamCallbacks,
 } from '../types';
 import { createHttpError, formatRequestError, normalizeRequestError } from './error';
+import { requestChatCompletion, type TransportOptions } from './transport';
 
 /**
  * Lightweight SSE-streaming DeepSeek API client.
- * No external dependencies — uses Node's built-in fetch.
+ * No external dependencies — uses Node's built-in http/https modules.
  */
 export class DeepSeekClient {
 	constructor(
 		private readonly baseUrl: string,
 		private readonly apiKey: string,
 		private readonly requestHeaders: Readonly<Record<string, string>> = {},
+		private readonly transportOptions: TransportOptions = {
+			timeoutMs: 10 * 60 * 1000,
+			maxConcurrentRequests: 4,
+		},
 	) {}
 
 	/**
@@ -53,12 +58,16 @@ export class DeepSeekClient {
 				headers.set(name, value);
 			}
 
-			const response = await fetch(`${this.baseUrl}/chat/completions`, {
-				method: 'POST',
-				headers,
-				body: safeStringify(requestBody),
-				signal: controller.signal,
-			});
+			const response = await requestChatCompletion(
+				`${this.baseUrl}/chat/completions`,
+				{
+					method: 'POST',
+					headers,
+					body: safeStringify(requestBody),
+					signal: controller.signal,
+				},
+				this.transportOptions,
+			);
 
 			if (!response.ok) {
 				throw await createHttpError(response, { baseUrl: this.baseUrl, request });

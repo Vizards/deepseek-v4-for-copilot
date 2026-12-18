@@ -69,6 +69,7 @@ export async function prepareChatRequest({
 	}
 
 	const baseUrl = getBaseUrl();
+	const userId = getUserId();
 	const requestHeaders = resolveRequestHeaders(getRequestHeaders(), options, storageUri);
 	const client = new DeepSeekClient(baseUrl, apiKey, requestHeaders);
 	const modelDef = MODELS.find((m) => m.id === modelInfo.id);
@@ -95,7 +96,6 @@ export async function prepareChatRequest({
 		visionResolution.stats.input.forwardedImageParts +
 			visionResolution.stats.tool.forwardedImageParts >
 			0;
-	const userId = getUserId();
 	const baseRequest: DeepSeekRequest = {
 		model: getApiModelId(modelInfo.id),
 		...(userId ? { user_id: userId } : {}),

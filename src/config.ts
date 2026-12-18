@@ -24,11 +24,15 @@ export function getRequestHeaders(): Record<string, string> {
  */
 export function getUserId(): string | undefined {
 	const config = vscode.workspace.getConfiguration(CONFIG_SECTION);
-	const value = config.get<string>('userId')?.trim();
-	if (!value) {
+	const value = config.get<unknown>('userId');
+	if (typeof value !== 'string') {
 		return undefined;
 	}
-	return value;
+	const trimmed = value.trim();
+	if (!trimmed) {
+		return undefined;
+	}
+	return trimmed;
 }
 
 /**

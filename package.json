@@ -136,6 +136,12 @@
           "minimum": 0,
           "description": "%deepseek-copilot.config.maxTokens.description%"
         },
+        "deepseek-copilot.userId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{0,512}$",
+          "patternErrorMessage": "%deepseek-copilot.config.userId.patternError%",
+          "markdownDescription": "%deepseek-copilot.config.userId.description%"
+        },
         "deepseek-copilot.requestHeaders": {
           "type": "object",
           "default": {},

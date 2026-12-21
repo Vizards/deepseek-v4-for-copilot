@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/Vizards/deepseek-v4-for-copilot/compare/v0.9.6...v0.10.0) (2026-12-21)
+
+
+### Features
+
+* **provider:** support optional user_id for chat completions ([#320](https://github.com/Vizards/deepseek-v4-for-copilot/issues/320)) ([41aab50](https://github.com/Vizards/deepseek-v4-for-copilot/commit/41aab5041b7e7304d0ce406be7b28b9b450816ef))
+
 ## [0.9.6](https://github.com/Vizards/deepseek-v4-for-copilot/compare/v0.9.5...v0.9.6) (2026-11-13)
 
 

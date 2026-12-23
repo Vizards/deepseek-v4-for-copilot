@@ -227,6 +227,9 @@ const zh: Translations = {
 	'error.network.configuration': '[{0}] 请求配置无效。请检查自定义 baseUrl 或扩展设置。',
 	'error.network.generic':
 		'[{0}] 网络请求失败。请检查网络连接、防火墙或代理设置，以及自定义 baseUrl。',
+	'error.network.target': '连接目标：{0}。',
+	'error.network.loopbackTargetHint':
+		'请求被本机端口拒绝，通常是代理或本地服务未启动。请启动代理、关闭系统代理后重试，或在 http.noProxy 中放行接口域名。',
 	'error.unknown': 'DeepSeek 请求失败：{0}',
 
 	// Extension
@@ -481,6 +484,9 @@ const en: Translations = {
 		'[{0}] The request configuration is invalid. Check your custom baseUrl or extension settings.',
 	'error.network.generic':
 		'[{0}] Network request failed. Check your network connection, firewall, or proxy settings, and your custom baseUrl.',
+	'error.network.target': 'Connection target: {0}.',
+	'error.network.loopbackTargetHint':
+		'The request was refused by a local port, which usually means the proxy or local service is not running. Start the proxy, turn off the system proxy and retry, or allow the API host in the http.noProxy setting.',
 	'error.unknown': 'DeepSeek request failed: {0}',
 
 	// Extension

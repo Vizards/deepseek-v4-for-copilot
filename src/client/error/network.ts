@@ -7,6 +7,8 @@ export interface NetworkErrorCauseInfo {
 	code?: string;
 	name?: string;
 	message?: string;
+	address?: string;
+	port?: number;
 	value: string;
 }
 
@@ -29,6 +31,8 @@ export function getNetworkErrorCauseInfo(error: Error): NetworkErrorCauseInfo | 
 				cause.message && cause.message !== error.message
 					? truncateSingleLine(cause.message)
 					: undefined,
+			address: getNetworkErrorAddress(value),
+			port: getNetworkErrorPort(value),
 			value: stringifyDiagnosticCause(value),
 		};
 	}
@@ -38,6 +42,8 @@ export function getNetworkErrorCauseInfo(error: Error): NetworkErrorCauseInfo | 
 			code: getStringProperty(cause, 'code'),
 			name: getStringProperty(cause, 'name'),
 			message: truncateOptional(getStringProperty(cause, 'message')),
+			address: getNetworkErrorAddress(cause),
+			port: getNetworkErrorPort(cause),
 			value: stringifyDiagnosticCause(cause),
 		};
 	}
@@ -49,10 +55,27 @@ export function getNetworkErrorCode(info: NetworkErrorCauseInfo | undefined): st
 	return info?.code ?? info?.name;
 }
 
-export function getNetworkErrorMessage(code: string | undefined): string {
-	const errorCode = code ?? 'UNKNOWN';
+export function getNetworkErrorMessage(
+	code: string | undefined,
+	causeInfo?: NetworkErrorCauseInfo,
+): string {
+	const summary = getNetworkErrorCategoryMessage(code ?? 'UNKNOWN');
+	const target = getNetworkErrorTarget(causeInfo);
+	if (!target) {
+		return summary;
+	}
 
-	switch (getNetworkErrorCategory(code)) {
+	const parts = [summary, t('error.network.target', target)];
+	// A loopback target means the request never left the machine: usually a proxy or local
+	// gateway that stopped listening, which the generic proxy wording does not convey.
+	if (isLoopbackNetworkTarget(causeInfo)) {
+		parts.push(t('error.network.loopbackTargetHint'));
+	}
+	return parts.join(' ');
+}
+
+function getNetworkErrorCategoryMessage(errorCode: string): string {
+	switch (getNetworkErrorCategory(errorCode)) {
 		case 'dns':
 			return t('error.network.dns', errorCode);
 		case 'unreachable':
@@ -88,6 +111,58 @@ export function getNetworkErrorCategory(code: string | undefined): NetworkErrorC
 	}
 
 	return code.startsWith('HPE_') ? 'protocol' : 'generic';
+}
+
+function getNetworkErrorTarget(info: NetworkErrorCauseInfo | undefined): string | undefined {
+	const address = info?.address;
+	if (!address) {
+		return undefined;
+	}
+
+	const host = address.includes(':') && !address.startsWith('[') ? `[${address}]` : address;
+	return info.port === undefined ? host : `${host}:${info.port}`;
+}
+
+function isLoopbackNetworkTarget(info: NetworkErrorCauseInfo | undefined): boolean {
+	const address = info?.address;
+	if (!address) {
+		return false;
+	}
+
+	const host = address.startsWith('[') && address.endsWith(']') ? address.slice(1, -1) : address;
+	const normalized = host.toLowerCase();
+	return (
+		normalized === 'localhost' ||
+		normalized === '::1' ||
+		normalized === '0:0:0:0:0:0:0:1' ||
+		normalized.startsWith('127.')
+	);
+}
+
+function getNetworkErrorAddress(value: unknown): string | undefined {
+	return (
+		getStringProperty(value, 'address') ??
+		getStringProperty(value, 'host') ??
+		getStringProperty(value, 'hostname')
+	);
+}
+
+function getNetworkErrorPort(value: unknown): number | undefined {
+	const port = getObjectProperty(value, 'port');
+	if (typeof port === 'number') {
+		return isValidPort(port) ? port : undefined;
+	}
+
+	if (typeof port === 'string' && /^\d+$/u.test(port)) {
+		const parsed = Number(port);
+		return isValidPort(parsed) ? parsed : undefined;
+	}
+
+	return undefined;
+}
+
+function isValidPort(port: number): boolean {
+	return Number.isInteger(port) && port > 0 && port <= 65535;
 }
 
 function isKnownNetworkErrorCode(

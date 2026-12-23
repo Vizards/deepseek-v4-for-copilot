@@ -70,7 +70,7 @@ export function streamChatCompletion({
 				onToolCall: (toolCall: DeepSeekToolCall) => {
 					state.reasoningRunId = undefined;
 					reportInitialResponseNoticeOnce(progress, state, initialResponseNotice);
-					handleToolCall(toolCall, state, progress);
+					handleToolCall(toolCall, state, progress, prepared.requestKind);
 				},
 
 				onError: (error: Error) => {
@@ -238,6 +238,7 @@ function handleToolCall(
 	toolCall: DeepSeekToolCall,
 	state: ResponseStreamState,
 	progress: vscode.Progress<vscode.LanguageModelResponsePart>,
+	requestKind: RequestKind,
 ): void {
 	state.emittedToolCallIds.push(toolCall.id);
 
@@ -247,6 +248,13 @@ function handleToolCall(
 			new vscode.LanguageModelToolCallPart(toolCall.id, toolCall.function.name, args),
 		);
 	} catch {
+		// The parse error and raw arguments can quote user content, so log only their size.
+		logger.warn(
+			formatRequestLogLine(
+				requestKind,
+				`Invalid JSON arguments for tool ${toolCall.function.name} (${toolCall.id}, ${toolCall.function.arguments.length} chars); sending {}`,
+			),
+		);
 		progress.report(new vscode.LanguageModelToolCallPart(toolCall.id, toolCall.function.name, {}));
 	}
 }

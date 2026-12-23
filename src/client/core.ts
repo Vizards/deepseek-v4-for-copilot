@@ -169,6 +169,11 @@ export class DeepSeekClient {
 								callbacks.onToolCall(tc);
 							}
 							pendingToolCalls.clear();
+						} else if (choice.finish_reason && pendingToolCalls.size > 0) {
+							logger.warn(
+								`Response ${chunk.id} stopped with finish_reason=${choice.finish_reason}; tool calls may be incomplete:`,
+								describeToolCalls(pendingToolCalls),
+							);
 						}
 					} catch (e) {
 						logger.error('Failed to parse SSE chunk:', jsonStr.slice(0, 200), e);
@@ -176,6 +181,12 @@ export class DeepSeekClient {
 				}
 			}
 
+			if (pendingToolCalls.size > 0) {
+				logger.warn(
+					'Stream ended without [DONE]; dropped pending tool calls:',
+					describeToolCalls(pendingToolCalls),
+				);
+			}
 			reportFinalUsage(callbacks, latestUsage);
 			callbacks.onDone();
 		} catch (error) {
@@ -189,6 +200,10 @@ export class DeepSeekClient {
 			cancelListener?.dispose();
 		}
 	}
+}
+
+function describeToolCalls(toolCalls: ReadonlyMap<number, DeepSeekToolCall>): string {
+	return Array.from(toolCalls.values(), (tc) => `${tc.function.name} (${tc.id})`).join(', ');
 }
 
 function reportFinalUsage(callbacks: StreamCallbacks, usage: DeepSeekUsage | undefined): void {

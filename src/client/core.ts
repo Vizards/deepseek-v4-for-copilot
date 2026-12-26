@@ -2,6 +2,7 @@ import type { CancellationToken } from 'vscode';
 import { safeStringify } from '../json';
 import { logger } from '../logger';
 import type {
+	DeepSeekChatCompletionResponse,
 	DeepSeekRequest,
 	DeepSeekStreamChunk,
 	DeepSeekToolCall,
@@ -185,6 +186,48 @@ export class DeepSeekClient {
 			const normalizedError = normalizeRequestError(error, { baseUrl: this.baseUrl, request });
 			logger.error('DeepSeek request failed:', formatRequestError(normalizedError));
 			callbacks.onError(normalizedError);
+		} finally {
+			cancelListener?.dispose();
+		}
+	}
+
+	/**
+	 * Send a non-streaming chat completion request and return the message content.
+	 */
+	async completeChat(
+		request: DeepSeekRequest,
+		cancellationToken?: CancellationToken,
+	): Promise<string> {
+		const controller = new AbortController();
+		const cancelListener = cancellationToken?.onCancellationRequested(() => {
+			controller.abort();
+		});
+		if (cancellationToken?.isCancellationRequested) {
+			controller.abort();
+		}
+
+		try {
+			const headers = new Headers({
+				'Content-Type': 'application/json',
+				Authorization: `Bearer ${this.apiKey}`,
+			});
+			for (const [name, value] of Object.entries(this.requestHeaders)) {
+				headers.set(name, value);
+			}
+
+			const response = await fetch(`${this.baseUrl}/chat/completions`, {
+				method: 'POST',
+				headers,
+				body: safeStringify({ ...request, stream: false }),
+				signal: controller.signal,
+			});
+
+			if (!response.ok) {
+				throw await createHttpError(response, { baseUrl: this.baseUrl, request });
+			}
+
+			const data = (await response.json()) as DeepSeekChatCompletionResponse;
+			return data.choices?.[0]?.message?.content ?? '';
 		} finally {
 			cancelListener?.dispose();
 		}

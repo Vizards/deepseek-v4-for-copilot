@@ -35,5 +35,12 @@
   "deepseek-copilot.config.modelIdOverrides.deepseek-v4-pro.description": "API model ID for DeepSeek V4 Pro",
   "deepseek-copilot.config.modelIdOverrides.deepseek-v4-flash-vision-exp.description": "API model ID for DeepSeek V4 Flash Vision Exp",
   "deepseek-copilot.config.visionModel.description": "Vision Proxy used by DeepSeek V4 Flash and Pro. When unset, auto mode selects DeepSeek V4 Flash Vision Exp if available. Configure a different VS Code model or API endpoint with [Configure Vision Proxy](command:deepseek-copilot.setVisionModel).",
-  "deepseek-copilot.config.visionPrompt.description": "Prompt used by V4 Flash and Pro entries' Vision Proxy to describe image attachments. It does not affect native V4.1 Flash or Flash Vision Exp requests.\n\n[Configure Vision Proxy](command:deepseek-copilot.setVisionModel)"
+  "deepseek-copilot.config.visionPrompt.description": "Prompt used by V4 Flash and Pro entries' Vision Proxy to describe image attachments. It does not affect native V4.1 Flash or Flash Vision Exp requests.\n\n[Configure Vision Proxy](command:deepseek-copilot.setVisionModel)",
+  "deepseek-copilot.config.inlineCompletion.enabled.description": "Enable AI inline code completions (ghost text) powered by DeepSeek. Inline completions are requested automatically while typing and are billed to your DeepSeek API key. Leave disabled if you do not want automatic requests.",
+  "deepseek-copilot.config.inlineCompletion.model.description": "DeepSeek model used for inline completions. A fast model is recommended.",
+  "deepseek-copilot.config.inlineCompletion.model.deepseek-flash.label": "DeepSeek V4.1 Flash",
+  "deepseek-copilot.config.inlineCompletion.model.deepseek-v4-flash.label": "DeepSeek V4 Flash",
+  "deepseek-copilot.config.inlineCompletion.model.deepseek-v4-pro.label": "DeepSeek V4 Pro",
+  "deepseek-copilot.config.inlineCompletion.maxTokens.description": "Maximum number of output tokens for an inline completion suggestion.",
+  "deepseek-copilot.config.inlineCompletion.debounceMs.description": "Delay in milliseconds before requesting an inline completion after typing stops."
 }

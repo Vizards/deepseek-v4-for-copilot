@@ -98,6 +98,15 @@ export interface DeepSeekStreamChunk {
 	usage?: DeepSeekUsage;
 }
 
+export interface DeepSeekChatCompletionResponse {
+	choices?: Array<{
+		message?: {
+			content?: string | null;
+		};
+		finish_reason?: string | null;
+	}>;
+}
+
 // ---- Stream callbacks ----
 
 export interface StreamCallbacks {

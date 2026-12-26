@@ -50,6 +50,9 @@ Choose the image path that fits the conversation:
 ### Thinking Mode and Effort Control
 Supports DeepSeek's thinking mode and `reasoning_content`. `none` disables thinking mode; `low`, `high` (default), and `max` set the thinking effort.
 
+### Inline Code Completions
+Optional inline suggestions (ghost text) powered by DeepSeek. Enable `deepseek-copilot.inlineCompletion.enabled` and pause while typing to get a suggestion based on the code before and after the cursor. Inline completions use a separate non-streaming request (thinking disabled) and are billed to your DeepSeek API key.
+
 ### Inherits Every Copilot Capability
 Because this plugs into Copilot's native provider API, you get the full stack for free:
 - **Agent mode** — autonomous multi-step tasks
@@ -115,6 +118,10 @@ All four entries support thinking mode, tool calling, and 1M token context. See 
 | `deepseek-copilot.visionModel` | *(auto)* | Vision Proxy used by V4 Flash and Pro. Auto mode selects Flash Vision Exp when available; configure another VS Code model or API endpoint with `DeepSeek: Configure Vision Proxy` |
 | `deepseek-copilot.visionPrompt` | *(built-in)* | Prompt used by V4 Flash/Pro's Vision Proxy to describe image attachments. It does not affect native V4.1 Flash or Flash Vision Exp requests |
 | `deepseek-copilot.experimental.stabilizeToolList` | `false` | Experimental. Tries to pre-activate VS Code/Copilot virtual tools so the DeepSeek API `tools` parameter is more complete and stable across turns. May improve context-cache hit rate when enabled tools change between turns. Can increase input tokens because more function definitions may be included; cache-hit input tokens are cheaper but still count toward usage. Usually leave it off with 64 or fewer enabled tools unless the tool list still changes across turns |
+| `deepseek-copilot.inlineCompletion.enabled` | `false` | Enable inline code completions (ghost text) requested automatically while typing. Requests are billed to your DeepSeek API key |
+| `deepseek-copilot.inlineCompletion.model` | `deepseek-flash` | Model used for inline completions (`deepseek-flash`, `deepseek-v4-flash`, or `deepseek-v4-pro`). A fast model is recommended |
+| `deepseek-copilot.inlineCompletion.maxTokens` | `128` | Max output tokens per inline completion suggestion (16–512) |
+| `deepseek-copilot.inlineCompletion.debounceMs` | `300` | Delay in milliseconds before requesting an inline completion after typing stops (0–2000) |
 
 Thinking Effort is configured from Copilot Chat's model picker for each DeepSeek model.
 

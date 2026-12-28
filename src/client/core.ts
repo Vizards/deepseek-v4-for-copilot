@@ -195,7 +195,24 @@ function reportFinalUsage(callbacks: StreamCallbacks, usage: DeepSeekUsage | und
 	if (!usage || !callbacks.onUsage) {
 		return;
 	}
-	callbacks.onUsage(usage);
+	callbacks.onUsage(normalizeCacheUsage(usage));
+}
+
+/**
+ * DeepSeek reports cached input as `prompt_cache_hit_tokens` and `prompt_cache_miss_tokens`.
+ * Many OpenAI-compatible providers send only `prompt_tokens_details.cached_tokens`, so fill in
+ * DeepSeek's fields from it. DeepSeek's own numbers win whenever they are present.
+ */
+function normalizeCacheUsage(usage: DeepSeekUsage): DeepSeekUsage {
+	const cachedTokens = usage.prompt_tokens_details?.cached_tokens;
+	if (typeof usage.prompt_cache_hit_tokens === 'number' || typeof cachedTokens !== 'number') {
+		return usage;
+	}
+	return {
+		...usage,
+		prompt_cache_hit_tokens: cachedTokens,
+		prompt_cache_miss_tokens: Math.max(usage.prompt_tokens - cachedTokens, 0),
+	};
 }
 
 function isAbortError(error: unknown): boolean {

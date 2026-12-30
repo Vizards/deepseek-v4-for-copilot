@@ -117,7 +117,7 @@ export function normalizeRequestError(error: unknown, context: RequestErrorConte
 	}
 
 	const code = getNetworkErrorCode(causeInfo);
-	const userSummary = getNetworkErrorMessage(code);
+	const userSummary = getNetworkErrorMessage(code, causeInfo);
 	const enhanced = new DeepSeekRequestError({
 		message: code
 			? `DeepSeek request failed due to network error ${code}`

@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 import vscode from 'vscode';
 import { createUserFacingError } from '../client';
+import { COPILOT_USAGE_DATA_PART_MIME } from '../consts';
 import { logger } from '../logger';
 import type { DeepSeekToolCall, DeepSeekUsage } from '../types';
 import {
@@ -23,8 +24,6 @@ interface ResponseStreamState {
 	initialResponseNoticeReported: boolean;
 	replayMarkerReported: boolean;
 }
-
-const COPILOT_USAGE_DATA_PART_MIME = 'usage';
 
 export interface StreamChatCompletionOptions {
 	prepared: PreparedChatRequest;

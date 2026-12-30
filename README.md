@@ -75,6 +75,8 @@ Pure VS Code API + Node.js built-ins. No Python, no Docker, no local proxy serve
 - GitHub Copilot subscription (Free / Pro / Enterprise — the free tier works)
 - DeepSeek API key from [platform.deepseek.com](https://platform.deepseek.com), or a compatible provider token when using a custom `deepseek-copilot.baseUrl`
 
+**Sponsored:** DeepSeek V4.1 Flash and V4 Pro with one prepaid API key from Flatkey, an AI infrastructure platform for images, video and text. Pay by card, UPI or Pix, no subscription. Set `deepseek-copilot.baseUrl` to `https://router.flatkey.ai/v1` and [get a key](https://flatkey.ai/deepseek-api?utm_source=deepseek-copilot&utm_medium=creator&utm_campaign=cr_copilotds).
+
 ### Installation
 
 Install from the registry used by your editor:

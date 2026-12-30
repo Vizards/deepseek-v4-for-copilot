@@ -53,6 +53,8 @@ export interface DeepSeekUsage {
 	total_tokens: number;
 	prompt_cache_hit_tokens?: number;
 	prompt_cache_miss_tokens?: number;
+	/** OpenAI's shape. Many compatible providers report cached input tokens only here. */
+	prompt_tokens_details?: { cached_tokens?: number | null } | null;
 }
 
 export interface DeepSeekRequest {

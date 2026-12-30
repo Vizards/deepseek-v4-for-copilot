@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/Vizards/deepseek-v4-for-copilot/compare/v0.10.0...v0.10.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **client:** read cached tokens from OpenAI-style usage ([#329](https://github.com/Vizards/deepseek-v4-for-copilot/issues/329)) ([4ef3d91](https://github.com/Vizards/deepseek-v4-for-copilot/commit/4ef3d91c5376abfae2885265a04e1e7aeb8113cf))
+
 ## [0.10.0](https://github.com/Vizards/deepseek-v4-for-copilot/compare/v0.9.6...v0.10.0) (2026-12-21)
 
 

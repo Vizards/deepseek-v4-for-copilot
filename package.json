@@ -220,6 +220,40 @@
             "%deepseek-copilot.config.debugMode.verbose.description%"
           ],
           "markdownDescription": "%deepseek-copilot.config.debugMode.description%"
+        },
+        "deepseek-copilot.inlineCompletion.enabled": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "%deepseek-copilot.config.inlineCompletion.enabled.description%"
+        },
+        "deepseek-copilot.inlineCompletion.model": {
+          "type": "string",
+          "default": "deepseek-flash",
+          "enum": [
+            "deepseek-flash",
+            "deepseek-v4-flash",
+            "deepseek-v4-pro"
+          ],
+          "enumItemLabels": [
+            "%deepseek-copilot.config.inlineCompletion.model.deepseek-flash.label%",
+            "%deepseek-copilot.config.inlineCompletion.model.deepseek-v4-flash.label%",
+            "%deepseek-copilot.config.inlineCompletion.model.deepseek-v4-pro.label%"
+          ],
+          "markdownDescription": "%deepseek-copilot.config.inlineCompletion.model.description%"
+        },
+        "deepseek-copilot.inlineCompletion.maxTokens": {
+          "type": "number",
+          "default": 128,
+          "minimum": 16,
+          "maximum": 512,
+          "markdownDescription": "%deepseek-copilot.config.inlineCompletion.maxTokens.description%"
+        },
+        "deepseek-copilot.inlineCompletion.debounceMs": {
+          "type": "number",
+          "default": 300,
+          "minimum": 0,
+          "maximum": 2000,
+          "markdownDescription": "%deepseek-copilot.config.inlineCompletion.debounceMs.description%"
         }
       }
     }

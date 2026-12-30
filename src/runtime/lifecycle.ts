@@ -1,6 +1,7 @@
 import vscode from 'vscode';
 import { t } from '../i18n';
 import { logger } from '../logger';
+import { registerInlineCompletion } from '../inlineCompletion';
 import { registerActionUrls } from './actions';
 import { registerCommands } from './commands';
 import { initializeDiagnostics } from './diagnostics';
@@ -14,6 +15,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
 	try {
 		const provider = registerProvider(context);
+		registerInlineCompletion(context);
 
 		void showWelcomeIfNeeded(context, provider).catch((error) => {
 			logger.warn(t('extension.welcomeFailed'), error);

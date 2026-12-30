@@ -35,5 +35,12 @@
   "deepseek-copilot.config.modelIdOverrides.deepseek-v4-pro.description": "DeepSeek V4 Pro 的 API 模型 ID。",
   "deepseek-copilot.config.modelIdOverrides.deepseek-v4-flash-vision-exp.description": "DeepSeek V4 Flash Vision Exp 的 API 模型 ID。",
   "deepseek-copilot.config.visionModel.description": "DeepSeek V4 Flash 和 Pro 使用的视觉代理。未设置时，自动模式会在可用时选择 DeepSeek V4 Flash Vision Exp。可通过[配置视觉代理](command:deepseek-copilot.setVisionModel)改用其他 VS Code 模型或 API 端点。",
-  "deepseek-copilot.config.visionPrompt.description": "V4 Flash 和 Pro 入口的视觉代理用于描述图片附件的提示词，不影响 V4.1 Flash 或 Flash Vision Exp 的原生图片请求。\n\n[配置视觉代理](command:deepseek-copilot.setVisionModel)"
+  "deepseek-copilot.config.visionPrompt.description": "V4 Flash 和 Pro 入口的视 觉代理用于描述图片附件的提示词，不影响 V4.1 Flash 或 Flash Vision Exp 的原生图片请求。\n\n[配置视觉代理](command:deepseek-copilot.setVisionModel)",
+  "deepseek-copilot.config.inlineCompletion.enabled.description": "启用由 DeepSeek 提供的行内代码补全（幽灵文本）。输入时会自动请求行内补全，费用计入你的 DeepSeek API Key。如不希望自动发起请求，请保持关闭。",
+  "deepseek-copilot.config.inlineCompletion.model.description": "用于行内补全的 DeepSeek 模型，建议使用速度较快的模型。",
+  "deepseek-copilot.config.inlineCompletion.model.deepseek-flash.label": "DeepSeek V4.1 Flash",
+  "deepseek-copilot.config.inlineCompletion.model.deepseek-v4-flash.label": "DeepSeek V4 Flash",
+  "deepseek-copilot.config.inlineCompletion.model.deepseek-v4-pro.label": "DeepSeek V4 Pro",
+  "deepseek-copilot.config.inlineCompletion.maxTokens.description": "单次行内补全建议的最大输出 Token 数。",
+  "deepseek-copilot.config.inlineCompletion.debounceMs.description": "停止输入后请求行内补全的延迟时间（毫秒）。"
 }

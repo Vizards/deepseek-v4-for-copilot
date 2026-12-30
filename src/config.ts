@@ -92,6 +92,34 @@ export function getStabilizeToolListEnabled(): boolean {
 	return config.get<boolean>('experimental.stabilizeToolList', false);
 }
 
+export interface InlineCompletionSettings {
+	enabled: boolean;
+	model: string;
+	maxTokens: number;
+	debounceMs: number;
+}
+
+/**
+ * Read inline completion settings. Numeric values are clamped to safe ranges
+ * so invalid user configuration cannot produce unbounded requests.
+ */
+export function getInlineCompletionSettings(): InlineCompletionSettings {
+	const config = vscode.workspace.getConfiguration(CONFIG_SECTION);
+	return {
+		enabled: config.get<boolean>('inlineCompletion.enabled', false),
+		model: config.get<string>('inlineCompletion.model', 'deepseek-flash'),
+		maxTokens: clampInteger(config.get<number>('inlineCompletion.maxTokens', 128), 16, 512, 128),
+		debounceMs: clampInteger(config.get<number>('inlineCompletion.debounceMs', 300), 0, 2000, 300),
+	};
+}
+
+function clampInteger(value: unknown, min: number, max: number, fallback: number): number {
+	if (typeof value !== 'number' || !Number.isFinite(value)) {
+		return fallback;
+	}
+	return Math.min(max, Math.max(min, Math.round(value)));
+}
+
 /**
  * Migrate the legacy boolean `deepseek-copilot.debug` setting to `debugMode`.
  *

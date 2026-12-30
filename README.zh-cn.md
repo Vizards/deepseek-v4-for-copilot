@@ -47,6 +47,9 @@
   <img src="resources/screenshots/03-vision.png" alt="将图片拖入 Copilot Chat，DeepSeek 通过视觉代理响应" width="800">
 </p>
 
+### 行内代码补全
+可选的行内补全（幽灵文本）功能，由 DeepSeek 提供支持。启用 `deepseek-copilot.inlineCompletion.enabled` 后，在编辑器中输入并稍作停顿，扩展会根据光标前后的代码请求一条补全建议。行内补全使用单独的非流式请求（禁用思考模式），费用计入你的 DeepSeek API Key。
+
 ### 思考模式与思考强度控制
 支持 DeepSeek 的思考模式和 `reasoning_content`。`停用`关闭思考模式；开启后可选择`轻量`（`low`）、`标准`（`high`，默认）或`深度`（`max`）。
 
@@ -115,6 +118,10 @@ API Key 存储在 VS Code 的 `SecretStorage` 中（macOS 钥匙串 / Windows �
 | `deepseek-copilot.visionModel` | *(自动)* | V4 Flash 和 Pro 使用的视觉代理。自动模式会在可用时选择 Flash Vision Exp；也可通过 `DeepSeek: 配置视觉代理` 改用其他 VS Code 模型或 API 端点 |
 | `deepseek-copilot.visionPrompt` | *(内置)* | V4 Flash/Pro 的视觉代理用于描述图片附件的提示词，不影响 V4.1 Flash 或 Flash Vision Exp 的原生图片请求 |
 | `deepseek-copilot.experimental.stabilizeToolList` | `false` | 实验性设置。尝试预先激活 VS Code/Copilot 的虚拟工具，让传给 DeepSeek API 的 `tools` 参数在多轮对话中更完整、更稳定。当已启用工具跨轮次变化时，可能提高上下文缓存命中率。代价是 input tokens 可能增加；缓存命中的 input tokens 单价更低，但仍会计入用量。64 个或更少已启用工具时通常无需开启，除非工具列表仍在跨轮次变化 |
+| `deepseek-copilot.inlineCompletion.enabled` | `false` | 启用行内代码补全（幽灵文本），输入时会自动发起请求。请求费用计入你的 DeepSeek API Key |
+| `deepseek-copilot.inlineCompletion.model` | `deepseek-flash` | 用于行内补全的模型（`deepseek-flash`、`deepseek-v4-flash` 或 `deepseek-v4-pro`）。建议使用速度较快的模型 |
+| `deepseek-copilot.inlineCompletion.maxTokens` | `128` | 单次行内补全建议的最大输出 Token 数（16–512） |
+| `deepseek-copilot.inlineCompletion.debounceMs` | `300` | 停止输入后请求行内补全的延迟时间（毫秒，0–2000） |
 
 思考强度可通过 Copilot Chat 的模型选择器对每个 DeepSeek 模型单独设置。
 
